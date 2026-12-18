@@ -4,20 +4,19 @@ This file is for maintainers. The plugin is functionally ready for a GitHub
 release, but "risk-free" is not a claim anyone can make for a plugin that moves
 and deletes files. The checklist below makes the remaining risks explicit.
 
-## Current release status (2026-10-31)
+## Current release status (2026-12-18)
 
 - Public repository: https://github.com/tz-Wang510/dsh-safe-session-delete
-- Release `v0.2.0`:
-  https://github.com/tz-Wang510/dsh-safe-session-delete/releases/tag/v0.2.0
-- GitHub-tarball install verified with
-  `dsh plugin --profile web add <release-tgz>` on Windows. This machine needed
+- Release `v0.3.0`:
+  https://github.com/tz-Wang510/dsh-safe-session-delete/releases/tag/v0.3.0
+- Compatibility: DSH `0.3.0-rc.4`, Node.js `>=24.22.3`.
+- GitHub-tarball install verified on Windows. This machine needed
   `NODE_OPTIONS=--use-system-ca` for pnpm's certificate chain.
 - npm: **not published** — this machine has no npm login (`npm whoami` is
   unauthenticated). Do not run `npm publish` until `npm login` is complete.
-- Market: entry prepared at
-  `market/tz-Wang510__dsh-safe-session-delete.yml`. The registry requires the
-  GitHub repository to be at least 1 day old, so submit the PR on or after
-  2026-11-01.
+- Market PR: https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/13905
+  (one YAML entry; waiting for a maintainer to approve the first-time workflow
+  run).
 
 ## What is already in place
 
@@ -27,7 +26,7 @@ and deletes files. The checklist below makes the remaining risks explicit.
 - Path-segment validation for session ids and a trash-only retention sweep.
 - Unit tests for deletion, trash movement, cache cleanup, retention, and the
   browser registration/request flow.
-- CI matrix for Node 20 / 22 / 24, kept as `ci/github-actions.yml` because the
+- CI matrix for Node 24, kept as `ci/github-actions.yml` because the
   current `gh` token has no `workflow` scope. Copy it to
   `.github/workflows/ci.yml` after granting that scope, then push.
 - `npm pack --dry-run` produces a 13-file package (including the two screenshots)

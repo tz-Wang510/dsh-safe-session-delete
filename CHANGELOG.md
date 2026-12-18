@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] - 2026-12-18
+
+### Changed
+
+- **DSH 0.3.0-rc.4 support.** Engines now require DSH `^0.3.0-rc.4` and Node.js `>=24.22.3`.
+- **Live-session teardown.** DSH 0.3 marks the SessionStore detach helpers private; the plugin uses them at runtime when present and falls back to the agent scope teardown. If the Host still considers a session live, deletion fails with `SESSION_LIVE` instead of moving its files.
+
+### Fixed
+
+- `GET /status` became `POST /api/dsh-safe-session-delete/status`; the old GET route returned 400 on the shipped 0.2.0 build.
+
 ## [0.2.0] - 2026-10-31
 
 ### Added

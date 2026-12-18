@@ -1,6 +1,6 @@
 {
   "name": "dsh-safe-session-delete",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Delete DeepSeek Harness sessions into a recoverable trash folder with a 30-day retention window, projection-cache cleanup, and a Settings management page.",
   "repository": {
     "type": "git",
@@ -46,8 +46,8 @@
     "prepublishOnly": "npm test"
   },
   "engines": {
-    "node": ">=20",
-    "dsh": ">=0.2.1-rc.5 <0.3.0-0"
+    "node": ">=24.22.3",
+    "dsh": "^0.3.0-rc.4"
   },
   "dsh": {
     "bundle": {
@@ -62,9 +62,9 @@
       "platform": "web"
     },
     "compatibility": {
-      "dsh": ">=0.2.1-rc.5 <0.3.0-0",
+      "dsh": "^0.3.0-rc.4",
       "dshReleases": {
-        "0.2.1-rc.5": "compatible"
+        "0.3.0-rc.4": "compatible"
       }
     }
   }

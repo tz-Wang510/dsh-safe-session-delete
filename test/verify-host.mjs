@@ -167,6 +167,74 @@ try {
 
   await assert.rejects(deleteSessions(fakeCtx, 'session-nope'), { code: 'NOT_FOUND' })
 
+  // DSH 0.3 agent teardown: dispose the runtime agent scope, then move the log.
+  const liveHome = path.join(tmp, 'live-home')
+  const liveId = 'session-live-1'
+  const liveDir = path.join(liveHome, 'sessions', 'proj', liveId)
+  await fs.mkdir(liveDir, { recursive: true })
+  await fs.writeFile(path.join(liveDir, 'session.v4.jsonl.zstd'), 'live-log')
+  let live = true
+  let disposed = 0
+  const liveCtx = {
+    dshHomePath: (...parts) => path.join(liveHome, ...parts),
+    get(name) {
+      if (name === 'sessions') return { get: (id) => (live && id === liveId ? { id } : undefined) }
+      if (name === 'agents') {
+        return {
+          get: (id) =>
+            id === liveId
+              ? {
+                  id,
+                  scope: {
+                    dispose: async () => {
+                      disposed += 1
+                      live = false
+                    },
+                  },
+                }
+              : undefined,
+        }
+      }
+      if (name === 'sessionQuery') return { listSessions: async () => [] }
+      if (name === 'workspaceRegistry') {
+        return { archivedSessionIds: [], archiveSession: async () => {} }
+      }
+      if (name === 'sessionPersistence') return { flush: async () => {} }
+      return undefined
+    },
+    logger: { warn() {}, debug() {} },
+    emit() {},
+  }
+  const liveResult = await deleteSessions(liveCtx, liveId)
+  assert.equal(disposed, 1)
+  assert.equal(live, false)
+  assert.equal(liveResult.moved.length, 1)
+  await assert.rejects(fs.stat(liveDir))
+
+  // If the Host refuses to release a live agent, fail closed: never move its log.
+  const stuckHome = path.join(tmp, 'stuck-home')
+  const stuckId = 'session-live-2'
+  const stuckDir = path.join(stuckHome, 'sessions', 'proj', stuckId)
+  await fs.mkdir(stuckDir, { recursive: true })
+  await fs.writeFile(path.join(stuckDir, 'session.v4.jsonl.zstd'), 'stuck-log')
+  const stuckCtx = {
+    dshHomePath: (...parts) => path.join(stuckHome, ...parts),
+    get(name) {
+      if (name === 'sessions') return { get: (id) => (id === stuckId ? { id } : undefined) }
+      if (name === 'agents') return { get: () => ({ id: stuckId, scope: { dispose: async () => {} } }) }
+      if (name === 'sessionQuery') return { listSessions: async () => [] }
+      if (name === 'workspaceRegistry') {
+        return { archivedSessionIds: [], archiveSession: async () => {} }
+      }
+      if (name === 'sessionPersistence') return { flush: async () => {} }
+      return undefined
+    },
+    logger: { warn() {}, debug() {} },
+    emit() {},
+  }
+  await assert.rejects(deleteSessions(stuckCtx, stuckId), { code: 'SESSION_LIVE' })
+  assert.equal((await fs.stat(stuckDir)).isDirectory(), true)
+
   console.log('host verification passed')
 } finally {
   await fs.rm(tmp, { recursive: true, force: true })
