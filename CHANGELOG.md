@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0] - 2026-12-31
+
+### Changed
+
+- **DSH 0.4.0-rc.2 support.** Engines now require DSH `^0.4.0-rc.2` and Node.js `^24.22.3 || >=26.13.1`.
+- Verified browser UI loading, status route, and live-session deletion against an isolated DSH 0.4.0-rc.2 instance.
+
 ## [0.3.0] - 2026-12-18
 
 ### Changed

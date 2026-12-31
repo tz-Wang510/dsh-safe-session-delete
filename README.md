@@ -11,7 +11,7 @@ DSH 原生只有**归档**，没有删除。这个插件补上删除能力：在
 从 GitHub Release 的预构建 tarball 安装（`<profile>` 换成 `desktop`、`web` 等）：
 
 ```powershell
-dsh plugin --profile <profile> add "https://github.com/tz-Wang510/dsh-safe-session-delete/releases/download/v0.3.0/dsh-safe-session-delete-0.3.0.tgz"
+dsh plugin --profile <profile> add "https://github.com/tz-Wang510/dsh-safe-session-delete/releases/download/v0.4.0/dsh-safe-session-delete-0.4.0.tgz"
 ```
 
 如果本机 pnpm 报 `UNABLE_TO_VERIFY_LEAF_SIGNATURE`，在命令前设置 `$env:NODE_OPTIONS="--use-system-ca"` 再执行。
@@ -152,8 +152,8 @@ node test/verify-client.mjs
 
 ## 兼容性
 
-- 已在 DSH `0.3.0-rc.4`（Desktop / Windows）上通过隔离实例的浏览器与接口验证。
-- 目标范围：DSH `^0.3.0-rc.4`，Node.js >= 24.22.3。
+- 已在 DSH `0.4.0-rc.2`（Desktop / Windows）上通过隔离实例的浏览器与接口验证。
+- 目标范围：DSH `^0.4.0-rc.2`，Node.js `^24.22.3 || >=26.13.1`。
 - DSH 插件 API 仍处于预览阶段；升级 DSH 后建议先跑一遍 `npm test` 并在隔离 profile 里试装。
 
 ## 已知限制

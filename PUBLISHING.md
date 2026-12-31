@@ -4,12 +4,12 @@ This file is for maintainers. The plugin is functionally ready for a GitHub
 release, but "risk-free" is not a claim anyone can make for a plugin that moves
 and deletes files. The checklist below makes the remaining risks explicit.
 
-## Current release status (2026-12-18)
+## Current release status (2026-12-31)
 
 - Public repository: https://github.com/tz-Wang510/dsh-safe-session-delete
-- Release `v0.3.0`:
-  https://github.com/tz-Wang510/dsh-safe-session-delete/releases/tag/v0.3.0
-- Compatibility: DSH `0.3.0-rc.4`, Node.js `>=24.22.3`.
+- Release `v0.4.0`:
+  https://github.com/tz-Wang510/dsh-safe-session-delete/releases/tag/v0.4.0
+- Compatibility: DSH `0.4.0-rc.2`, Node.js `^24.22.3 || >=26.13.1`.
 - GitHub-tarball install verified on Windows. This machine needed
   `NODE_OPTIONS=--use-system-ca` for pnpm's certificate chain.
 - npm: **not published** — this machine has no npm login (`npm whoami` is

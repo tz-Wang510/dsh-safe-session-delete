@@ -1,6 +1,6 @@
 # dsh-safe-session-delete
 
-Recoverable session deletion for DeepSeek Harness (DSH) 0.3.x.
+Recoverable session deletion for DeepSeek Harness (DSH) 0.4.x.
 
 DSH ships archive but no delete. This plugin adds deletion without discarding the
 log immediately: the session is archived, detached from the live Host, flushed,
@@ -25,10 +25,10 @@ cleaned with it. Trash batches older than 30 days are removed automatically.
 
 ## Install
 
-From the `v0.3.0` GitHub Release:
+From the `v0.4.0` GitHub Release:
 
 ```bash
-dsh plugin --profile <profile> add "https://github.com/tz-Wang510/dsh-safe-session-delete/releases/download/v0.3.0/dsh-safe-session-delete-0.3.0.tgz"
+dsh plugin --profile <profile> add "https://github.com/tz-Wang510/dsh-safe-session-delete/releases/download/v0.4.0/dsh-safe-session-delete-0.4.0.tgz"
 ```
 
 If pnpm reports `UNABLE_TO_VERIFY_LEAF_SIGNATURE` on Windows, set
@@ -88,8 +88,8 @@ browser-token / signed-cookie authentication as the built-in API.
 
 ## Compatibility
 
-- Verified on Windows with DSH `0.3.0-rc.4` in an isolated instance (browser and HTTP routes).
-- Target range: DSH `^0.3.0-rc.4`, Node.js >= 24.22.3.
+- Verified on Windows with DSH `0.4.0-rc.2` in an isolated instance (browser and HTTP routes).
+- Target range: DSH `^0.4.0-rc.2`, Node.js `^24.22.3 || >=26.13.1`.
 - Linux and macOS have not been manually verified. The unit suite is
   platform-neutral and runs on Node 20 / 22 / 24.
 
